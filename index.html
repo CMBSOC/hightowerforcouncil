@@ -387,6 +387,32 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
   .lead{font-size:1.28rem}
 }
 /* ================= END DESKTOP ================= */
+/* Photos: a swipe row on phones, a grid on wider screens, tap to enlarge */
+.gallery{list-style:none;display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px .3rem;scroll-padding-left:20px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery li{flex:0 0 min(78%,20rem);scroll-snap-align:start}
+.gallery figure{margin:0}
+.gallery a{display:block;border-radius:10px;overflow:hidden;background:var(--navy);line-height:0;border-bottom:4px solid var(--gold);box-shadow:0 10px 26px rgba(15,30,71,.16)}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.gallery figcaption{font-size:.92rem;line-height:1.4;color:var(--ink);margin-top:.6rem}
+.lightbox{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:#0B1738;color:#fff}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:.55rem;padding:.6rem .9rem 1rem}
+.lightbox::backdrop{background:#0B1738}
+.lightbox img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:6px}
+.lb-cap{font-size:.95rem;text-align:center;max-width:36rem;color:var(--cream)}
+.lb-nav{display:flex;align-items:center;gap:1.1rem;font-size:.9rem;color:var(--cream)}
+.lightbox button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--cream);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.lightbox button:hover{background:rgba(255,255,255,.12)}
+.lightbox button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lb-close{justify-self:end}
+@media (min-width:821px){
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.2rem;overflow:visible;margin:0;padding:0;max-width:52rem}
+  .gallery-hint{display:none}
+}
+@media (min-width:1000px) and (max-width:1099px){
+  .nav .brand{display:none}
+  .nav{justify-content:flex-start}
+}
 </style>
 
 <link rel="canonical" href="https://hightowerforcouncil.com/"><meta property="og:url" content="https://hightowerforcouncil.com/"><meta property="og:type" content="website"></head>
@@ -403,6 +429,7 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
         <li><a href="#priorities">Priorities</a></li>
         <li><a href="#commitments">Reporting</a></li>
         <li><a href="#record">Experience</a></li>
+        <li><a href="#photos">Photos</a></li>
         <li><a href="#answers">Answers</a></li>
         <li><a href="#portland">Portland</a></li>
       </ul>
@@ -634,6 +661,23 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
     </div>
   </section>
 
+  <section id="photos" aria-labelledby="h-photos">
+    <div class="wrap stack">
+      <h2 id="h-photos">Photos</h2>
+      <ul class="gallery">
+        <li><figure>
+          <a href="photos/awards-backdrop-large.webp"><img src="photos/awards-backdrop.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower smiling in front of a World Athletics Awards backdrop."></a>
+          <figcaption>At the World Athletics Awards.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="photos/awards-red-carpet-large.webp"><img src="photos/awards-red-carpet.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower and a woman in a gold gown on a red carpet beside a World Athletics Awards sign, with boats in a harbor behind them."></a>
+          <figcaption>On the red carpet at the World Athletics Awards.</figcaption>
+        </figure></li>
+      </ul>
+      <p class="fine gallery-hint">Swipe to see more. Tap a photo to enlarge.</p>
+    </div>
+  </section>
+
   <section id="answers" aria-labelledby="h-answers">
     <div class="wrap stack">
       <h2 id="h-answers">Straight answers</h2>
@@ -702,11 +746,22 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
   </section>
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+  <img alt="">
+  <p class="lb-cap"></p>
+  <div class="lb-nav">
+    <button type="button" class="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <span class="lb-count"></span>
+    <button type="button" class="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <p>Contact Stephanie: <a href="mailto:stephanie@hightowerforcouncil.com">stephanie@hightowerforcouncil.com</a></p>
     <p>This is a personal campaign page. It is not affiliated with or endorsed by USA Track &amp; Field or World Athletics.</p>
-    <p>Last updated November 24, 2026.</p>
+    <p>Last updated November 29, 2026.</p>
     
   </div>
 </footer>
@@ -795,6 +850,21 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
   for(var i=0;i<w.length;i++)w[i].addEventListener('click',start);
   v.addEventListener('play',function(){b.hidden=true;});
   v.addEventListener('ended',function(){b.hidden=false;});
+})();
+
+/* Photos: tap a photo to see it full screen. Without this script each photo simply opens on its own. */
+(function(){
+  var d=document.getElementById('lightbox'),links=[].slice.call(document.querySelectorAll('.gallery a'));
+  if(!d||!d.showModal||!links.length)return;
+  var img=d.querySelector('img'),cap=d.querySelector('.lb-cap'),count=d.querySelector('.lb-count'),i=0;
+  function show(n){i=(n+links.length)%links.length;var a=links[i];img.src=a.href;img.alt=a.querySelector('img').alt;cap.textContent=a.parentNode.querySelector('figcaption').textContent;count.textContent=(i+1)+' of '+links.length;}
+  links.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();show(n);d.showModal();});});
+  d.querySelector('.lb-close').addEventListener('click',function(){d.close();});
+  d.querySelector('.lb-prev').addEventListener('click',function(){show(i-1);});
+  d.querySelector('.lb-next').addEventListener('click',function(){show(i+1);});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+  d.addEventListener('close',function(){img.removeAttribute('src');});
 })();
 </script>
 
