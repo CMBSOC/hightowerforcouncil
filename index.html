@@ -395,6 +395,8 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
 .gallery a{display:block;border-radius:10px;overflow:hidden;background:var(--navy);line-height:0;border-bottom:4px solid var(--gold);box-shadow:0 10px 26px rgba(15,30,71,.16)}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .gallery figcaption{font-size:.92rem;line-height:1.4;color:var(--ink);margin-top:.6rem}
+.gallery li.wide{flex-basis:min(92%,23.6rem)}
+.gallery li.wide img{aspect-ratio:.885;object-fit:contain;background:var(--navy)}
 .lightbox{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:#0B1738;color:#fff}
 .lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:.55rem;padding:.6rem .9rem 1rem}
 .lightbox::backdrop{background:#0B1738}
@@ -407,6 +409,9 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
 .lb-close{justify-self:end}
 @media (min-width:821px){
   .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.2rem;overflow:visible;margin:0;padding:0;max-width:52rem}
+  .gallery{grid-auto-flow:dense}
+  .gallery li.wide{grid-column:span 2}
+  .gallery li.wide img{aspect-ratio:1.55;object-fit:cover}
   .gallery-hint{display:none}
 }
 @media (min-width:1000px) and (max-width:1099px){
@@ -667,11 +672,23 @@ footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44p
       <ul class="gallery">
         <li><figure>
           <a href="photos/awards-backdrop-large.webp"><img src="photos/awards-backdrop.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower smiling in front of a World Athletics Awards backdrop."></a>
-          <figcaption>At the World Athletics Awards.</figcaption>
+          <figcaption>At the 2026 World Athletics Awards.</figcaption>
         </figure></li>
         <li><figure>
-          <a href="photos/awards-red-carpet-large.webp"><img src="photos/awards-red-carpet.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower and a woman in a gold gown on a red carpet beside a World Athletics Awards sign, with boats in a harbor behind them."></a>
-          <figcaption>On the red carpet at the World Athletics Awards.</figcaption>
+          <a href="photos/masai-russell-large.webp"><img src="photos/masai-russell.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower beside Masai Russell, who holds a World Athletics trophy."></a>
+          <figcaption>Masai Russell, 2026 Female Athlete of the Year.</figcaption>
+        </figure></li>
+        <li class="wide"><figure>
+          <a href="photos/presidents-award-group-large.webp"><img src="photos/presidents-award-group.webp" width="1067" height="800" loading="lazy" decoding="async" alt="Stephanie Hightower with four women at an awards dinner. Three of them hold World Athletics President&#x27;s Award trophies."></a>
+          <figcaption>Congratulations, Anna, Sylvia, Nawal and Abby for receiving 2026 President's Award from President Coe!</figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="photos/awards-red-carpet-large.webp"><img src="photos/awards-red-carpet.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Stephanie Hightower and Masai Russell on a red carpet beside a World Athletics Awards sign, with boats in a harbor behind them."></a>
+          <figcaption>On the red carpet with Masai Russell at the 2026 World Athletics Awards.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a href="photos/awards-centerpiece-large.webp"><img src="photos/awards-centerpiece.webp" width="720" height="1067" loading="lazy" decoding="async" alt="A table centerpiece under a glass dome: a gold figure of a runner on a small track."></a>
+          <figcaption>A table centerpiece at the 2026 World Athletics Awards.</figcaption>
         </figure></li>
       </ul>
       <p class="fine gallery-hint">Swipe to see more. Tap a photo to enlarge.</p>
